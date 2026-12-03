@@ -1,5 +1,7 @@
 # Postia Ruby SDK
 
+[![Official Postia SDK](https://img.shields.io/badge/Postia-Official%20SDK-000000?style=flat-square)](https://developers.postia.app/)
+
 Official Ruby client for the [Postia API](https://developers.postia.app/api/) using Ruby's standard `net/http` with zero runtime dependencies.
 
 ## Requirements
