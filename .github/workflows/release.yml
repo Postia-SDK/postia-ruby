@@ -15,5 +15,7 @@ jobs:
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: "3.3"
-      - uses: rubygems/configure-rubygems-credentials@v1.0.0
+      - uses: rubygems/configure-rubygems-credentials@v2.2.0
+        with:
+          owner: "257349"
       - run: gem build postia.gemspec && gem push postia-*.gem
