@@ -1,0 +1,19 @@
+name: release
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+jobs:
+  rubygems:
+    runs-on: ubuntu-latest
+    environment: rubygems
+    permissions:
+      id-token: write
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+      - uses: rubygems/configure-rubygems-credentials@v1.0.0
+      - run: gem build postia.gemspec && gem push postia-*.gem
