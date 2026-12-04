@@ -3,7 +3,7 @@
 require_relative "postia/client"
 
 module Postia
-  VERSION = "1.0.0"
+  VERSION = "1.1.0"
 
   # Raised when the Postia API returns a 4xx or 5xx response (RFC 9457 Problem Details).
   class Error < StandardError

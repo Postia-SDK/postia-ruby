@@ -2,7 +2,7 @@
 
 Gem::Specification.new do |spec|
   spec.name = "postia"
-  spec.version = "1.0.0"
+  spec.version = "1.1.0"
   spec.authors = ["Postia"]
   spec.email = ["support@postia.app"]
 

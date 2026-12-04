@@ -111,8 +111,19 @@ module Postia
     # Analytics
 
     # GET /v1/analytics
-    def get_analytics(days: nil, channel_id: nil)
-      query = compact_query(days: days, channel_id: channel_id)
+    #
+    # Filter by period (from:/to:, ISO 8601 String, Date or Time; from:
+    # overrides days:), by network and by channel. Arrays go comma-separated.
+    def get_analytics(days: nil, channel_id: nil, network: nil, from: nil, to: nil)
+      csv = ->(v) { v.is_a?(Array) ? v.join(",") : v }
+      iso = ->(v) { v.respond_to?(:iso8601) ? v.iso8601 : v }
+      query = compact_query(
+        days: days,
+        channel_id: csv.call(channel_id),
+        network: csv.call(network),
+        from: iso.call(from),
+        to: iso.call(to)
+      )
       request(:get, "/v1/analytics", query: query)
     end
 
