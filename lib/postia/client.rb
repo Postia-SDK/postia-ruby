@@ -114,6 +114,8 @@ module Postia
     #
     # Filter by period (from:/to:, ISO 8601 String, Date or Time; from:
     # overrides days:), by network and by channel. Arrays go comma-separated.
+    # Returns publishing, audience and posts: views, reach, likes, comments,
+    # shares, saves and clicks, nil when the network does not give a number.
     def get_analytics(days: nil, channel_id: nil, network: nil, from: nil, to: nil)
       csv = ->(v) { v.is_a?(Array) ? v.join(",") : v }
       iso = ->(v) { v.respond_to?(:iso8601) ? v.iso8601 : v }
